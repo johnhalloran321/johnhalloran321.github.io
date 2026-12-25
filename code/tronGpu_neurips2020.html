@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<meta charset="utf-8">
+
+
+<html>
+  <head>
+    <style>
+  body {background-color: #f7f7f7;}
+
+  a {
+      text-decoration: none;
+  }
+  
+  h2 {
+    padding-top: 70px;
+  }
+
+
+  h3 {
+    padding-top: 50px;
+    text-align: center;
+  }
+
+  div.viewport {
+    margin:0 auto;
+    max-width: 1000px;  
+  }
+
+  div.content {
+    background-color: #ffffff;
+    margin:0 auto;
+    padding-top: 100px;
+    padding-right: 7%;
+    padding-bottom: 100px;
+    padding-left: 7%;
+    text-align: center;
+    font-family: verdana, sans-serif;
+  }
+  
+  p {
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+    text-align: left;
+  }
+  
+  p.abstract {
+    text-align: left;
+  }
+  
+  p.authors {
+    text-align: center;
+  }
+  
+  p.abbreviations {
+    font-size: smaller;
+  }
+
+  p.main_links {
+    font-size: larger;
+    text-align: center;
+  }
+
+  .main_links a:link {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  </style>
+
+  <title>GPU-Accelerated Primal Learning for Extremely Fast
+  Large-Scale Classification - John Halloran</title>
+</head>
+
+<body>
+  <div class="viewport">
+  <div class="content">
+  <h1>GPU-Accelerated Primal Learning for Extremely Fast Large-Scale Classification</h1>
+  <br>
+  <p class="authors"><a href="../index.html">John Halloran</a> and David Rocke</p>
+  <br>
+  <p class="authors">
+    Department of Public Health Sciences, UC Davis
+  </p>
+
+  <p class="main_links">
+  <a href=https://arxiv.org/abs/2008.03433v2 target="_blank">NeurIPS
+  2020 Paper</a>    
+  </p>
+
+  <p class="abstract">
+    One of the most efficient methods to solve L2 -regularized primal problems, such
+    as logistic regression and linear support vector machine (SVM) classification, is
+    the widely used trust region Newton algorithm, TRON. While TRON has
+    recently been shown to enjoy substantial speedups on shared-memory multi-core
+    systems, exploiting graphical processing units (GPUs) to speed up the
+    method is significantly more difficult, owing to the highly complex and heavily
+    sequential nature of the algorithm. In this work, we show that using judicious
+    GPU-optimization principles, TRON training time for different losses and feature
+    representations may be drastically reduced. For sparse feature sets, we show that
+    using GPUs to train logistic regression classifiers in LIBLINEAR
+    is up to an order-of-magnitude faster than solely using
+    multithreading. For dense feature sets (which
+    impose far more stringent memory constraints), we show that GPUs substantially
+    reduce the lengthy SVM learning times required for state-of-the-art proteomics
+    analysis, leading to dramatic improvements over recently proposed speedups.
+    Furthermore, we show how GPU speedups may be mixed with multithreading to
+    enable such speedups when the dataset is too large for GPU memory requirements;
+    on a massive dense proteomics dataset of nearly a quarter-billion data instances,
+    these mixed-architecture speedups reduce SVM analysis time from over half a
+    week to less than a single day while using limited GPU memory.
+  </p>
+
+
+  <br>
+  <br>
+  <h1>Code for Experiments</h1>
+  <p>All source code from the paper is available in the
+  tarball tronGpu_neurips2020.tgz, which is
+  available on request (johnhalloran321 at gmail dot com). To
+  run the experiments from the paper described below, please decompress this tarball
+    and navigate to the resulting directory.</p>
+  
+  <h2>Primal GPU Optimizations for Logistic Regression in LIBLINEAR</h2>
+
+  <p class="abbreviations">
+    <font size="3">Directories and corresponding methods from the paper:</font>
+    <br><b>tronLrMix:</b> TRON-LR-MIX in the paper
+    <br><b>tronLrGpu0:</b> TRON-LR-GPU0 in the paper<
+    <br><b>tronLrGpu:</b> TRON-LR-GPU in the paper
+    <br><b>liblinear:</b> standard single-threaded version of LIBLINEAR used to measure speedups in the paper
+    <br><b>liblinear-multicore-2.30:</b> TRON-LR-CPU in the paper, the multithread-optimized version of LIBLINEAR
+  </p>
+
+  <p>To run the experiments in the paper, set the value of the variable NR to the maximum number of supported
+compute threads on your linux machine and run the following command:<br>
+    ./runLr.sh
+    </p>
+
+  <p>The above script will build all the solvers,
+    download the benchmark datasets, and test the various methods (see
+    runLr.sh for further details).  CUDA 10.0 (or greater) must be
+    installed and in your path, as well as g++/gcc and CMake.
+    Running the above command will write the outputs of the various timings tests to corresponding files in the run directory.  An
+example reported runtime in an output file will look like:<br>
+    <em>"Training took = 368.448910 seconds wall clock time."</em>
+    </p>
+
+  <h2>Primal GPU Optimizations for SVM Learning in Percolator
+  (Proteomics Analysis Software)</h2>
+
+  <p class="abbreviations">
+    <font size="3">Directories and corresponding methods from the paper:</font>
+    <br><b>tronSvmGpu:</b> TRON-SVM-GPU in the paper
+    <br><b>tronSvmMix:</b> TRON-SVM-MIX in the paper
+    <br><b>tronSvmCPU:</b> TRON-SVM-CPU in the paper (also includes the multithread-optimized version of L2-SVM-MFN)
+    <br><b>percolator:</b> implementation of Percolator's current solver (L2-SVM-MFN) in wide-spread use
+  </p>
+
+<p>The multithread-optimized implementations of TRON and L2-SVM-MFN are taken directly from the recent Percolator speedup paper:
+<br>Halloran, John T., and David M. Rocke.
+<br><a href="https://pubs.acs.org/doi/10.1021/acs.jproteome.7b00767">"A matter of time: faster Percolator analysis via efficient
+SVM learning for large-scale proteomics."</a>
+<br>Journal of proteome research 17.5 (2018): 1978-1982.</a>
+</p>
+
+<p>To test the implementations in the paper, set the value of the variable NR to the maximum number of supported
+compute threads on your linux machine and run the following command:
+<br>./runSvm.sh
+</p>
+
+<p>The above script will build all the solvers,
+    download benchmark datasets, and test the various methods (see
+    runSvm.sh for further details).  CUDA 10.0 (or greater) must be installed and in your path, as well as g++/gcc and CMake.
+Running the above command will write the outputs of the various timings tests to corresponding files in the run directory.  An
+example reported runtime in an output file will look like:
+<br><em>"SVM training took 8069 seconds wall clock time."</em>
+</p>
+
+<p>Note that the above experiments may require substantial analysis
+  times for the datasets used in the paper.</p>
+
+  <h2>PyTorch GPU/CPU Logistic Regression Solvers</h2>
+<p>The python script <b>pyTorchLogisticRegression_rcv1.py</b> times
+  PyTorch GPU/CPU Gradient Descent and L-BFGS solvers and TRON
+ (implemented in scikit-learn) for logistic regression.  PyTorch and scikit-learn must be
+  installed for these tests (python3 is also recommended).
+</p>
+
+  </div>
+  </div>
+</body>
+</html>
