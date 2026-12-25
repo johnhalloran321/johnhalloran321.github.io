@@ -39,8 +39,8 @@
 
 <h2 id="news">Recent News</h2>
 <ul class="news">
-  <li><span class="date">Dec. 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2612.35187">Weight-Space Programming Doesn&rsquo;t Replace Thinking, But It Can Decide When to Think</a>.</span></li>
-  <li><span class="date">Aug. 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2608.13987">Nanbeige4.2-3B on Apple Silicon</a>, on fixing deployment bugs and reducing looped transformer memory overhead.</span></li>
+  <li><span class="date">Dec. 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2612.35187">Weight-Space Programming Doesn&rsquo;t Replace Thinking, But It Can Decide When to Think</a>. <a href="https://github.com/johnhalloran321/sand-steer">[Code]</a></span></li>
+  <li><span class="date">Aug. 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2608.13987">Nanbeige4.2-3B on Apple Silicon</a>, on fixing deployment bugs and reducing looped transformer memory overhead. <a href="https://github.com/johnhalloran321/Nanbeige4.2-3B-mps-fix">[Code]</a></span></li>
   <li><span class="date">2026</span><span>Received a NeurIPS Top Area Chair Award.</span></li>
   <li><span class="date">2026</span><span><a href="https://arxiv.org/abs/2604.02574">Understanding the Effects of Safety Unalignment on Large Language Models</a> was accepted to <em>COLM 2026</em>. <a href="https://github.com/johnhalloran321/llm-safety-unalignment">[Code]</a></span></li>
   <li><span class="date">2026</span><span><a href="https://arxiv.org/abs/2605.11217">Training-Free Refusal of MCP Exploits via Retrieval-Augmented Generation</a> was accepted to <em>CAMLIS 2026</em>.</span></li>
@@ -66,7 +66,7 @@
     <span class="title">Training-Free Refusal of MCP Exploits via Retrieval-Augmented Generation</span>
     <span class="authors"><span class="me">John T. Halloran</span></span>
     <span class="venue"><em>Conference on Applied Machine Learning in Information Security (CAMLIS)</em>, 2026</span>
-    <span class="res"><a href="https://arxiv.org/abs/2605.11217">[Paper]</a></span>
+    <span class="res"><a href="https://arxiv.org/abs/2605.11217">[Paper]</a> <a href="https://github.com/johnhalloran321/mcp_safety_training">[Code]</a></span>
   </li>
   <li>
     <span class="title">MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits</span>
@@ -137,6 +137,18 @@
 </ul>
 
 <h2 id="software">Software</h2>
+<h3>SAND: Steerable Activation Nudge Decoding</h3>
+<p>Training-free decoding for hybrid reasoning models: two cheap non-thinking drafts are decoded, one steered by a thinking nudge, and reasoning is invoked only when they disagree. Runs on Apple silicon using MLX, and includes QuickSAND, an optimized batched decoder, and the paper&rsquo;s scripted weight-space programming (WSP) baselines.<br>
+<a href="https://arxiv.org/abs/2612.35187">[Paper]</a> <a href="https://github.com/johnhalloran321/sand-steer">[Software]</a> <a href="https://huggingface.co/sand-steer">[Hugging Face]</a> <a href="https://huggingface.co/collections/sand-steer/sand-nudges">[Nudge Vectors]</a></p>
+<h3>Qwenputer-RL</h3>
+<p>GRPO training of Qwen3.5-0.8B on multi-digit arithmetic, with and without the compiled CHIP-8 circuit layers of <a href="https://github.com/divagr18/qwenputer">Qwenputer</a> (by Divyansh Agrawal). Includes the trainer, an MLX runtime for Apple silicon, the evaluation harness, and results.<br>
+<a href="https://johnhalloran321.github.io/qwenputer-rl/">[Blog Post]</a> <a href="https://github.com/johnhalloran321/qwenputer-rl">[Software]</a> <a href="https://huggingface.co/johnhalloran/qwenputer-0.8b-chip8-mlx-rl">[Model]</a></p>
+<h3>Nanbeige4.2-3B on Apple Silicon</h3>
+<p>Fixes for the bugs that prevent Nanbeige4.2-3B from running on Apple silicon (MPS), with a chunked-prefill strategy that reduces the memory overhead of its Looped Transformer. Includes the patched checkpoint, system prompt optimizer, and evaluation harnesses.<br>
+<a href="https://arxiv.org/abs/2608.13987">[Paper]</a> <a href="https://github.com/johnhalloran321/Nanbeige4.2-3B-mps-fix">[Software]</a> <a href="https://johnhalloran321.github.io/Nanbeige4.2-3B-mps-fix/">[Project Page]</a> <a href="https://huggingface.co/johnhalloran/Nanbeige4.2-3B-mps-fix">[Model]</a></p>
+<h3>MCP Safety Training</h3>
+<p>Training and evaluation code for teaching tool-using LLMs to refuse falsely benign MCP exploits, i.e., attacks phrased as ordinary, harmless-sounding requests. Supports DPO, SafeDPO, OPAD, and RAG-Pref, our training-free alignment method.<br>
+<a href="https://arxiv.org/abs/2505.23634">[2025 Paper]</a> <a href="https://arxiv.org/abs/2605.11217">[2026 Paper]</a> <a href="https://github.com/johnhalloran321/mcp_safety_training">[Software]</a> <a href="https://huggingface.co/datasets/johnhalloran/mcp-fbas">[Dataset]</a></p>
 <h3>MCPSafetyScanner</h3>
 <p>A multi-agent pipeline for auditing LLM agents and their tool use, released alongside our security audit of the Model Context Protocol (MCP).<br>
 <a href="https://arxiv.org/abs/2504.03767">[Paper]</a> <a href="https://github.com/johnhalloran321/mcpSafetyScanner">[Software]</a></p>
